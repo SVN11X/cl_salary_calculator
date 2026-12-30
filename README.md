@@ -1,25 +1,70 @@
-# 💰 Calculadora Sueldo Líquido Chile 2026
+[Read this page in English](README.en.md)
 
-![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
-![Vanilla JS](https://img.shields.io/badge/JavaScript-ES6+-yellow)
-![Tailwind](https://img.shields.io/badge/Tailwind-CSS-06B6D4)
+# Calculadora de sueldo líquido de Chile
 
-Aplicación web **minimalista y mobile-first** para calcular el sueldo líquido mensual en Chile, cumpliendo con la legislación vigente a **2026**. Incluye desglose detallado de AFP, salud (Fonasa/Isapre), seguro de cesantía e impuesto único de segunda categoría.
+Una página web que estima cuánto dinero recibes de tu sueldo después de los descuentos.
 
-🔗 **[Ver Demo en GitHub Pages](https://svn11x.github.io/cl_salary_calculator/)**
+**[Abrir la calculadora](https://svn11x.github.io/cl_salary_calculator/)**
 
-![Preview Light/Dark](https://via.placeholder.com/800x400?text=Captura+Modo+Claro+Oscuro)
+> **Atención:** el resultado todavía no es confiable. Por la AFP solo descuenta la comisión y deja fuera el ahorro obligatorio del 10%. Por eso muestra un sueldo líquido mayor que el real.
 
----
+![El formulario con sueldo bruto, AFP, sistema de salud, tipo de contrato y el botón para calcular.](docs/images/capture-form.es.svg)
 
-## ✨ Características Principales
+## La idea en un minuto
 
-| Funcionalidad | Descripción |
-|---------------|-------------|
-| 📱 **Mobile‑First** | Interfaz adaptada a smartphones, diseño limpio y espaciado óptimo. |
-| 🌗 **Modo Oscuro / Claro** | Detecta preferencia del sistema y permite cambio manual. |
-| 💵 **Formato CLP Automático** | Input de sueldo bruto con separadores de miles. |
-| 🏦 **AFP Actualizadas** | Lista desplegable con comisiones 2026 + opción de porcentaje personalizado. |
-| 🏥 **Salud Flexible** | Fonasa (7%) o Isapre con plan pactado en UF. |
-| 📊 **Desglose Detallado** | AFP, Salud, Cesantía, Base Tributable, Impuesto y Líquido final. |
-| ⚙️ **Variables Configurables** | UF, UTM, Tope Imponible y tramos de impuesto editables en `script.js`. |
+Te ofrecen un trabajo y te hablan del sueldo bruto. Quieres saber cuánto llegará a tu cuenta.
+
+La página ordena el cálculo así:
+
+1. **✏️ Escribe.** Ingresa el sueldo bruto.
+2. **🏥 Elige.** Selecciona AFP, sistema de salud y tipo de contrato.
+3. **🧮 Calcula.** Pulsa **Calcular Líquido**.
+4. **🧾 Revisa.** Mira cada descuento y el total estimado.
+
+## Palabras que vas a encontrar
+
+| Palabra | Qué significa |
+| --- | --- |
+| Sueldo bruto | El sueldo antes de los descuentos. |
+| Sueldo líquido | El dinero que recibes. |
+| AFP | La empresa que administra tu ahorro para la pensión. |
+| Fonasa o Isapre | El seguro de salud público o uno privado. |
+| UF y UTM | Unidades en pesos que cambian con el tiempo. |
+
+## Inicio rápido
+
+Para usarla basta con [abrir la página](https://svn11x.github.io/cl_salary_calculator/). No instalas nada.
+
+Para tener tu copia necesitas [Git](https://git-scm.com/downloads), que descarga el proyecto, y [Python](https://www.python.org/downloads/), que aquí sirve la página en tu equipo. Escribe esto en una terminal, la ventana donde se dan órdenes con texto:
+
+```bash
+git clone https://github.com/SVN11X/cl_salary_calculator
+cd cl_salary_calculator
+python -m http.server 8000
+```
+
+Después abre `http://localhost:8000` en el navegador. Abrir `index.html` con doble clic no basta, porque el navegador bloquea sus archivos de código.
+
+## Un paso más: qué pasa por dentro
+
+![Escribes tu sueldo bruto, el navegador resta los descuentos y ves el desglose.](docs/images/how-it-works.es.svg)
+
+Tu navegador resta la AFP, la salud, el seguro de cesantía y el impuesto a la renta. El sueldo que escribes no se envía a ninguna parte. La página pide el valor de la UF y la UTM a [mindicador.cl](https://mindicador.cl/). Si no responde, usa los valores guardados.
+
+Además del problema de la AFP, el código descuenta 2,8% de cesantía en contratos a plazo fijo, y ese aporte [lo paga el empleador](https://www.afc.cl/empleadores/esta-formando-una-empresa/cotizaciones-cuanto-y-como-debo-pagar/). Compara siempre con tu liquidación, el documento de pago que entrega el empleador.
+
+## Para profundizar
+
+| Si quieres | Lee |
+| --- | --- |
+| Ver la descripción original | [Referencia](docs/reference.md) |
+| Revisar las fórmulas | [js/calculos.js](js/calculos.js) |
+| Cambiar tasas y tramos | [js/config.js](js/config.js) |
+
+## Contribuir
+
+Puedes abrir un issue, que es un aviso o una pregunta en GitHub, o proponer un cambio.
+
+## Licencia
+
+No hay un archivo de licencia. Hasta que se elija una, los derechos son del autor.
