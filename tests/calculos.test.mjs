@@ -1,12 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calcularLiquidoCompleto } from '../js/calculos.js';
-import { CONFIG_DEFAULT, loadConfig, saveConfig } from '../js/config.js';
+import { CONFIG_DEFAULT, TRAMOS_IMPUESTO, loadConfig, saveConfig } from '../js/config.js';
 
 // December 2026: UF of the 30th and UTM of the month. Fixed here so a new default does not move the results.
 const config = { ...CONFIG_DEFAULT, UF: 41670.46, UTM: 72802 };
 const TOPE = 90 * config.UF;
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1, `${actual} is not ${expected}`);
+
+// Table of January 2027 of the SII, in pesos: upper limit and amount to subtract of each bracket.
+test('the brackets and the default UTM give the official table of January 2027', () => {
+    const official = [
+        [988726.5, 0],
+        [2197170.0, 39549.06],
+        [3661950.0, 127435.86],
+        [5126730.0, 328843.11],
+        [6591510.0, 815882.46],
+        [8788680.0, 1303654.20],
+        [22704090.0, 1707933.48],
+    ];
+    official.forEach(([hasta, rebaja], i) => {
+        near(TRAMOS_IMPUESTO[i].hasta * CONFIG_DEFAULT.UTM, hasta);
+        near(TRAMOS_IMPUESTO[i].rebaja * CONFIG_DEFAULT.UTM, rebaja);
+    });
+});
 
 test('takes off the 10% contribution plus the fee of the fund', () => {
     const r = calcularLiquidoCompleto(1500000, 0.0144, 'fonasa', 0, 'indefinido', config);
