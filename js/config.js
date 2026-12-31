@@ -1,9 +1,10 @@
 // Configuración por defecto y manejo de almacenamiento local
 export const CONFIG_DEFAULT = {
-    // Respaldo si mindicador.cl no responde: UF del 30-12-2026 y UTM de diciembre de 2026
-    UF: 41670.46,
-    UTM: 72802,
-    // Topes de 2026: https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html
+    // Respaldo si mindicador.cl no responde: UF del 1 de enero y UTM de enero de 2027
+    UF: 41686.55,
+    UTM: 73239,
+    // Topes de 2026. Rigen hasta que la Superintendencia de Pensiones informe los de 2027, a comienzos de año:
+    // https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html
     TOPE_IMPONIBLE_UF: 90.0,
     TOPE_CESANTIA_UF: 135.2,
     TASA_AFP_OBLIGATORIA: 0.10,
@@ -14,7 +15,7 @@ export const CONFIG_DEFAULT = {
     TASA_FONASA: 0.07,
 };
 
-// Comisiones consultadas el 30-12-2026: https://www.spensiones.cl/portal/institucional/594/w3-article-2815.html
+// Comisiones consultadas el 31-12-2026: https://www.spensiones.cl/portal/institucional/594/w3-article-2815.html
 export const AFP_LIST = [
     { nombre: 'Capital', comision: 1.44 },
     { nombre: 'Cuprum', comision: 1.44 },
@@ -25,7 +26,7 @@ export const AFP_LIST = [
     { nombre: 'Uno', comision: 0.46 },
 ];
 
-// Tramos mensuales del impuesto único en UTM: https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm
+// Tramos mensuales del impuesto único en UTM: https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2027.htm
 export const TRAMOS_IMPUESTO = [
     { desde: 0, hasta: 13.5, factor: 0.00, rebaja: 0.00 },
     { desde: 13.5, hasta: 30.0, factor: 0.04, rebaja: 0.54 },

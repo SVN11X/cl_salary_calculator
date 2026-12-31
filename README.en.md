@@ -6,7 +6,7 @@ A web page that estimates how much money you get from your salary after deductio
 
 **[Open the calculator](https://svn11x.github.io/cl_salary_calculator/)**
 
-> **Warning:** this is an estimate with the rules of 2026. It leaves out the legal bonus, allowances and any other deduction in your contract.
+> **Warning:** this is an estimate with the rules of January 2027. It leaves out the legal bonus, allowances and any other deduction in your contract.
 
 ![The form with gross salary, pension fund, health system, contract type and the button to calculate.](docs/images/capture-form.en.svg)
 
@@ -51,7 +51,7 @@ Then open `http://localhost:8000` in the browser. A double click on `index.html`
 
 Your browser takes off the pension, the health insurance, the unemployment insurance and the income tax. The salary you type is not sent anywhere. The page asks [mindicador.cl](https://mindicador.cl/) for the value of the UF and the UTM. If it does not answer, it uses the saved values.
 
-The deductions follow official sources: 10% for the pension fund plus its [fee](https://www.spensiones.cl/portal/institucional/594/w3-article-2815.html), the [caps of 2026](https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html) and the [tax table](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm). On a fixed-term contract, [the employer pays](https://www.afc.cl/empleadores/esta-formando-una-empresa/cotizaciones-cuanto-y-como-debo-pagar/) the unemployment insurance. Always compare with your pay slip, the pay document your employer gives you.
+The deductions follow official sources: 10% for the pension fund plus its [fee](https://www.spensiones.cl/portal/institucional/594/w3-article-2815.html), the [caps of 2026](https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html) and the [tax table](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2027.htm). The caps of 2027 come out early in the year, and until then those of 2026 are used. On a fixed-term contract, [the employer pays](https://www.afc.cl/empleadores/esta-formando-una-empresa/cotizaciones-cuanto-y-como-debo-pagar/) the unemployment insurance. Always compare with your pay slip, the pay document your employer gives you.
 
 ## Go deeper
 
