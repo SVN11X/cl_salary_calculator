@@ -1,4 +1,4 @@
-> Este es el README anterior, copiado sin cambios. Algunas frases no coinciden con el código actual: las variables están en `js/config.js`, no en `script.js`, y el cálculo tiene los límites que describe el [README](../README.md).
+> Este es el README anterior, copiado sin cambios. Algunas frases no coinciden con el código actual. Las tasas, topes y comisiones vigentes están en `js/config.js`. No existe `script.js`.
 
 # 💰 Calculadora Sueldo Líquido Chile 2026
 

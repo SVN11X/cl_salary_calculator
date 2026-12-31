@@ -18,9 +18,10 @@ export function calcularBaseImponible(bruto, config) {
     return Math.min(bruto, tope);
 }
 
-export function calcularAfp(bruto, tasaAfp, config) {
+// Ahorro obligatorio más la comisión de la AFP
+export function calcularAfp(bruto, comision, config) {
     const base = calcularBaseImponible(bruto, config);
-    return base * tasaAfp;
+    return base * (config.TASA_AFP_OBLIGATORIA + comision);
 }
 
 export function calcularSalud(bruto, sistemaSalud, ufPlan, config) {
@@ -34,8 +35,14 @@ export function calcularSalud(bruto, sistemaSalud, ufPlan, config) {
     }
 }
 
+// La salud rebaja el impuesto solo hasta el 7% del tope imponible. SII, Oficio 2406 de 2016:
+// https://www.sii.cl/normativa_legislacion/jurisprudencia_administrativa/ley_impuesto_renta/2016/ja2406.htm
+export function calcularSaludDeducible(salud, config) {
+    return Math.min(salud, calcularTopeImponible(config) * config.TASA_FONASA);
+}
+
 export function calcularCesantia(bruto, tipoContrato, config) {
-    const base = calcularBaseImponible(bruto, config);
+    const base = Math.min(bruto, config.TOPE_CESANTIA_UF * config.UF);
     const tasa = tipoContrato === 'indefinido' 
         ? config.TASA_CESANTIA_INDEFINIDO 
         : config.TASA_CESANTIA_PLAZO_FIJO;
@@ -51,17 +58,17 @@ export function calcularImpuestoUnico(baseTributable, config) {
     return Math.max(0, impuesto);
 }
 
-export function calcularLiquidoCompleto(bruto, tasaAfp, sistemaSalud, ufPlan, tipoContrato, config) {
+export function calcularLiquidoCompleto(bruto, comisionAfp, sistemaSalud, ufPlan, tipoContrato, config) {
     const tope = calcularTopeImponible(config);
     const baseImponible = Math.min(bruto, tope);
     
-    const afp = calcularAfp(bruto, tasaAfp, config);
+    const afp = calcularAfp(bruto, comisionAfp, config);
     const salud = calcularSalud(bruto, sistemaSalud, ufPlan, config);
     const cesantia = calcularCesantia(bruto, tipoContrato, config);
     
-    const baseTributable = bruto - afp - salud - cesantia;
+    const baseTributable = bruto - afp - calcularSaludDeducible(salud, config) - cesantia;
     const impuesto = calcularImpuestoUnico(baseTributable, config);
-    const liquido = baseTributable - impuesto;
+    const liquido = bruto - afp - salud - cesantia - impuesto;
     
     return {
         bruto,

@@ -6,7 +6,7 @@ Una página web que estima cuánto dinero recibes de tu sueldo después de los d
 
 **[Abrir la calculadora](https://svn11x.github.io/cl_salary_calculator/)**
 
-> **Atención:** el resultado todavía no es confiable. Por la AFP solo descuenta la comisión y deja fuera el ahorro obligatorio del 10%. Por eso muestra un sueldo líquido mayor que el real.
+> **Atención:** es una estimación con las reglas de 2026. No incluye gratificación, asignaciones ni otros descuentos de tu contrato.
 
 ![El formulario con sueldo bruto, AFP, sistema de salud, tipo de contrato y el botón para calcular.](docs/images/capture-form.es.svg)
 
@@ -51,7 +51,7 @@ Después abre `http://localhost:8000` en el navegador. Abrir `index.html` con do
 
 Tu navegador resta la AFP, la salud, el seguro de cesantía y el impuesto a la renta. El sueldo que escribes no se envía a ninguna parte. La página pide el valor de la UF y la UTM a [mindicador.cl](https://mindicador.cl/). Si no responde, usa los valores guardados.
 
-Además del problema de la AFP, el código descuenta 2,8% de cesantía en contratos a plazo fijo, y ese aporte [lo paga el empleador](https://www.afc.cl/empleadores/esta-formando-una-empresa/cotizaciones-cuanto-y-como-debo-pagar/). Compara siempre con tu liquidación, el documento de pago que entrega el empleador.
+Los descuentos siguen fuentes oficiales: 10% de AFP más la [comisión](https://www.spensiones.cl/portal/institucional/594/w3-article-2815.html), los [topes de 2026](https://www.spensiones.cl/portal/institucional/594/w3-article-16921.html) y la [tabla del impuesto](https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm). En un contrato a plazo fijo, la cesantía [la paga el empleador](https://www.afc.cl/empleadores/esta-formando-una-empresa/cotizaciones-cuanto-y-como-debo-pagar/). Compara siempre con tu liquidación, el documento de pago que entrega el empleador.
 
 ## Para profundizar
 
