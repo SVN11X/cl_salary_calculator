@@ -5,7 +5,7 @@ diagrams:
   capture-form:
     format: capture
     file: form
-    date: 2026-12-30
+    date: 2026-12-31
     title: {es: "¿Qué datos pide la página?", en: "What does the page ask for?"}
     alt:
       es: "El formulario con sueldo bruto, AFP, sistema de salud, tipo de contrato y el botón para calcular."
