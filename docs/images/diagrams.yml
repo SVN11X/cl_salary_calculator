@@ -1,0 +1,23 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../cl_salary_calculator/docs/images
+
+diagrams:
+  capture-form:
+    format: capture
+    file: form
+    date: 2026-12-30
+    title: {es: "¿Qué datos pide la página?", en: "What does the page ask for?"}
+    alt:
+      es: "El formulario con sueldo bruto, AFP, sistema de salud, tipo de contrato y el botón para calcular."
+      en: "The form with gross salary, pension fund, health system, contract type and the button to calculate."
+
+  how-it-works:
+    format: steps
+    title: {es: "¿Cómo se hace el cálculo?", en: "How is it calculated?"}
+    alt:
+      es: "Escribes tu sueldo bruto, el navegador resta los descuentos y ves el desglose."
+      en: "You type your gross salary, the browser takes off the deductions and you see the breakdown."
+    cards:
+      - {role: person, icon: money, es: ["Sueldo bruto", "y tus opciones"], en: ["Gross salary", "and your choices"]}
+      - {role: work, icon: web, es: ["El navegador", "resta descuentos"], en: ["The browser", "takes them off"]}
+      - {role: highlight, icon: table, es: ["Desglose", "es estimado"], en: ["Breakdown", "an estimate"]}

@@ -87,7 +87,7 @@ export function mostrarResultados(resultado, tasaAfp, config) {
     elements.resImpuesto.textContent = `-${formatCLP(resultado.impuesto)}`;
     elements.resLiquido.textContent = formatCLP(resultado.liquido);
     
-    elements.afpPorcentajeLabel.textContent = `(${(tasaAfp * 100).toFixed(2)}%)`;
+    elements.afpPorcentajeLabel.textContent = `(${config.TASA_AFP_OBLIGATORIA * 100}% + ${(tasaAfp * 100).toFixed(2)}% de comisión)`;
     elements.topeAplicadoLabel.textContent = formatCLP(resultado.topeImponible);
     elements.baseImponibleLabel.textContent = formatCLP(resultado.baseImponible);
     
@@ -108,9 +108,6 @@ export function leerConfigDesdeUI() {
         UF: parseFloat(elements.configUF.value) || 0,
         UTM: parseFloat(elements.configUTM.value) || 0,
         TOPE_IMPONIBLE_UF: parseFloat(elements.configTopeUF.value) || 0,
-        TASA_CESANTIA_INDEFINIDO: 0.006, // No editables en UI por ahora
-        TASA_CESANTIA_PLAZO_FIJO: 0.028,
-        TASA_FONASA: 0.07,
     };
 }
 
